@@ -171,9 +171,6 @@ bool findExistingPetsByStatus(apiClient_t *apiClient){
         else {
             fprintf(stderr, "Error: Status Not Collected Successfully\n");
 
-            // Loop through the list and free each strdup'd string you added at line 183
-            listEntry_t *entry = NULL;
-
             clear_and_free_string_list(statuses);
             statuses = NULL;
             return false;
