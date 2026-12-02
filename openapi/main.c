@@ -170,19 +170,28 @@ bool findExistingPetsByStatus(apiClient_t *apiClient){
         }
         else {
             fprintf(stderr, "Error: Status Not Collected Successfully\n");
+
+            // Loop through the list and free each strdup'd string you added at line 183
+            listEntry_t *entry = NULL;
+
             clear_and_free_string_list(statuses);
+            statuses = NULL;
             return false;
         }
 
         if (strcmp(status, "NULL") != 0 && strcmp(status, "available") != 0 && strcmp(status, "pending") != 0 && strcmp(status, "sold") != 0){
             fprintf(stderr, "Error: Invalid Status - Valid Statuses: \"NULL\", \"available\", \"pending\", \"sold\"\n");
+
             clear_and_free_string_list(statuses);
+            statuses = NULL;
             return false;
         }
 
         char *copy = strdup(status);
 
         list_addElement(statuses, copy);
+
+        copy = NULL;
     }
 
     list_t* pets = NULL;
@@ -207,6 +216,9 @@ bool findExistingPetsByStatus(apiClient_t *apiClient){
 
     if (pets == NULL){
         printf("No pets found\n");
+        clear_and_free_string_list(statuses);
+        statuses = NULL;
+        entry = NULL;
         return true;
     }
 
@@ -222,9 +234,11 @@ bool findExistingPetsByStatus(apiClient_t *apiClient){
 
     entry = NULL;
     clear_and_free_string_list(statuses);
+    statuses = NULL;
 
     if (pets != NULL) {
         clear_and_free_string_list(pets);
+        pets = NULL;
     }
 
     return true;
@@ -267,14 +281,15 @@ bool addNewPet(apiClient_t *apiClient){
     }
     printf("Pet Created Successfully!\n");
     cJSON_Delete(pet_json);
+    pet_json = NULL;
 
 
     PetAPI_addPet(apiClient, pet);
     printf("Pet add complete with name: %s\n", name);
     printf("Add Pet HTTP Code: %ld\n", apiClient->response_code);
 
-    pet->name = NULL;
     pet_free(pet);
+    pet = NULL;
 
     return true;
 }
@@ -386,10 +401,12 @@ bool updateExistingPet(apiClient_t *apiClient){
     if (pet == NULL){
         fprintf(stderr, "Error: Pet Object Not Created Successfully\n");
         cJSON_Delete(pet_json);
+        pet_json = NULL;
         return false;
     }
     printf("Pet Object Created Successfully!\n");
     cJSON_Delete(pet_json);
+    pet_json = NULL;
 
     PetAPI_updatePet(apiClient, pet);
     printf("Update Pet HTTP Code: %ld\n", apiClient->response_code);
@@ -401,8 +418,8 @@ bool updateExistingPet(apiClient_t *apiClient){
         printPetById(apiClient, *(pet->id));
     }
 
-    pet->name = NULL;
     pet_free(pet);
+    pet = NULL;
 
     return true;
 }
