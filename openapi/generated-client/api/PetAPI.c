@@ -219,7 +219,7 @@ end:
 //
 // Multiple status values can be provided with comma separated strings
 //
-list_t*
+/*list_t*
 PetAPI_findPetsByStatus(apiClient_t *apiClient, list_t *status)
 {
     list_t    *localVarQueryParameters = list_createList();
@@ -299,6 +299,90 @@ PetAPI_findPetsByStatus(apiClient_t *apiClient, list_t *status)
     list_freeList(localVarHeaderType);
     
     free(localVarPath);
+    return elementToReturn;
+    */
+
+list_t*
+PetAPI_findPetsByStatus(apiClient_t *apiClient, list_t *status)
+{
+    list_t    *localVarQueryParameters = list_createList();
+    list_t    *localVarHeaderParameters = NULL;
+    list_t    *localVarFormParameters = NULL;
+    list_t    *localVarHeaderType = list_createList();
+    list_t    *localVarContentType = NULL;
+    char      *localVarBodyParameters = NULL;
+    size_t     localVarBodyLength = 0;
+
+    // clear the error code from the previous api call
+    apiClient->response_code = 0;
+
+    // create the path
+    char *localVarPath = strdup("/pet/findByStatus");
+
+    // FIX 1: Wrap each status string in a keyValuePair_t ("status" -> value)
+    if (status != NULL)
+    {
+        listEntry_t *entry = NULL;
+        list_ForEach(entry, status) {
+            if (entry->data != NULL) {
+                keyValuePair_t *pair = keyValuePair_create(strdup("status"), strdup((char *)entry->data));
+                list_addElement(localVarQueryParameters, pair);
+            }
+        }
+    }
+
+    list_addElement(localVarHeaderType, "application/json");
+    apiClient_invoke(apiClient,
+                     localVarPath,
+                     localVarQueryParameters,
+                     localVarHeaderParameters,
+                     localVarFormParameters,
+                     localVarHeaderType,
+                     localVarContentType,
+                     localVarBodyParameters,
+                     localVarBodyLength,
+                     "GET");
+
+    list_t *elementToReturn = NULL;
+    if (apiClient->response_code >= 200 && apiClient->response_code < 300) {
+        cJSON *PetAPIlocalVarJSON = cJSON_Parse(apiClient->dataReceived);
+        if (!cJSON_IsArray(PetAPIlocalVarJSON)) {
+            if (PetAPIlocalVarJSON) cJSON_Delete(PetAPIlocalVarJSON);
+            goto cleanup;
+        }
+        elementToReturn = list_createList();
+        cJSON *VarJSON;
+        cJSON_ArrayForEach(VarJSON, PetAPIlocalVarJSON)
+        {
+            char *localVarJSONToChar = cJSON_Print(VarJSON);
+            list_addElement(elementToReturn, localVarJSONToChar);
+        }
+
+        // FIX 2: Only delete the root cJSON array (deleting VarJSON too causes a double-free crash)
+        cJSON_Delete(PetAPIlocalVarJSON);
+    }
+
+    cleanup:
+    if (apiClient->dataReceived) {
+        free(apiClient->dataReceived);
+        apiClient->dataReceived = NULL;
+        apiClient->dataReceivedLen = 0;
+    }
+
+    // FIX 3: Free the keyValuePair_t structs and their strdup'd keys/values
+    listEntry_t *qpEntry = NULL;
+    list_ForEach(qpEntry, localVarQueryParameters) {
+        keyValuePair_t *pair = (keyValuePair_t *)qpEntry->data;
+        if (pair != NULL) {
+            free(pair->key);
+            free(pair->value);
+            keyValuePair_free(pair);
+        }
+    }
+    list_freeList(localVarQueryParameters);
+    list_freeList(localVarHeaderType);
+    free(localVarPath);
+
     return elementToReturn;
 end:
     free(localVarPath);
