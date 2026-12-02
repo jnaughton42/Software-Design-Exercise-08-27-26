@@ -1,9 +1,0 @@
-/home/thejerm/Downloads/SoftwareDes/APIServer/APIClient/Software-Design-Exercise-08-27-26/openapi/generated-client/build/CMakeFiles/swagger_petstore.dir
-/home/thejerm/Downloads/SoftwareDes/APIServer/APIClient/Software-Design-Exercise-08-27-26/openapi/generated-client/build/CMakeFiles/package.dir
-/home/thejerm/Downloads/SoftwareDes/APIServer/APIClient/Software-Design-Exercise-08-27-26/openapi/generated-client/build/CMakeFiles/package_source.dir
-/home/thejerm/Downloads/SoftwareDes/APIServer/APIClient/Software-Design-Exercise-08-27-26/openapi/generated-client/build/CMakeFiles/edit_cache.dir
-/home/thejerm/Downloads/SoftwareDes/APIServer/APIClient/Software-Design-Exercise-08-27-26/openapi/generated-client/build/CMakeFiles/rebuild_cache.dir
-/home/thejerm/Downloads/SoftwareDes/APIServer/APIClient/Software-Design-Exercise-08-27-26/openapi/generated-client/build/CMakeFiles/list_install_components.dir
-/home/thejerm/Downloads/SoftwareDes/APIServer/APIClient/Software-Design-Exercise-08-27-26/openapi/generated-client/build/CMakeFiles/install.dir
-/home/thejerm/Downloads/SoftwareDes/APIServer/APIClient/Software-Design-Exercise-08-27-26/openapi/generated-client/build/CMakeFiles/install/local.dir
-/home/thejerm/Downloads/SoftwareDes/APIServer/APIClient/Software-Design-Exercise-08-27-26/openapi/generated-client/build/CMakeFiles/install/strip.dir
