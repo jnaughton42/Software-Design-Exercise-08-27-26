@@ -1,4 +1,5 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/swagger_petstore.dir/link.d"
   "CMakeFiles/swagger_petstore.dir/api/PetAPI.c.o"
   "CMakeFiles/swagger_petstore.dir/api/PetAPI.c.o.d"
   "CMakeFiles/swagger_petstore.dir/api/StoreAPI.c.o"
