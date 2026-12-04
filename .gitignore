@@ -65,3 +65,36 @@ Makefile
 # Dumps
 *.sql
 *.dump
+
+# ==========================================
+# Java / Maven (product-api-dev)
+# ==========================================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# ==========================================
+# Python / Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# ==========================================
+# IDEs & OS Files
+# ==========================================
+.vscode/
+.idea/
+*.iml
+*.swp
+*~
+.DS_Store
