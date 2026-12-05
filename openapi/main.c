@@ -204,6 +204,7 @@ bool findExistingPetsByStatus(apiClient_t *apiClient){
     }
     else{
         printf("\nNo statuses to search, returning");
+        return true;
     }
 
     printf("\n");

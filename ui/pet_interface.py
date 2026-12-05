@@ -188,7 +188,7 @@ pet_category_entry.grid(row=1, column=1, columnspan=2, sticky="ew", pady=5)
 
 # Row 2: Status
 tk.Label(entry_frame, text="Status:").grid(row=2, column=0, sticky="w", padx=5, pady=5)
-pet_status_entry = ttk.Combobox(entry_frame, values=["available", "pending", "sold", "NULL"], state="readonly")
+pet_status_entry = ttk.Combobox(entry_frame, values=["available", "pending", "sold"], state="readonly")
 pet_status_entry.grid(row=2, column=1, columnspan=2, sticky="ew", pady=5)
 pet_status_entry.current(0)  # Sets default selection to "Available"
 
